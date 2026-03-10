@@ -1,6 +1,6 @@
 # InterSystems Objectの体験
 
-このリポジトリは、[InterSystems Objectの使い方(2日間)](https://www.intersystems.com/jp/intersystems-object/) の内容を半日でざっくり体験するダイジェスト版用環境です。
+このリポジトリは、[InterSystems Objectの使い方(2日間)](https://www.intersystems.com/jp/intersystems-object/) の内容を半日～1日でざっくり体験するダイジェスト版用環境です。
 
 >[InterSystems Objectの使い方(2日間)](https://www.intersystems.com/jp/intersystems-object/)について
 >

@@ -1,0 +1,14 @@
+services:  
+  iris:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports: ["52972:1972","52973:52773"]
+    container_name: irisobject
+    volumes:
+      - ./data:/data
+      - ./src:/src
+      - ./config:/opt/config/iris
+    environment:
+      - ISC_DATA_DIRECTORY=/opt/config/iris 
+      - TZ=JST-9

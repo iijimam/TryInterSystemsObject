@@ -1,0 +1,45 @@
+set $namespace="%SYS"
+Do ##class(Security.Users).UnExpireUserPasswords("*")
+Do ##class(Config.NLS.Locales).Install("jpuw")
+
+// Embedded Python用にCallInサービスを有効化（現在の設定を取得）
+set st=##class(Security.Services).Get("%Service_CallIn",.pro)
+set pro("Enabled")=1
+// 修正登録
+set st=##class(Security.Services).Modify("%Service_CallIn",.pro)
+
+//OpenAIのEmbedding実行時 https通信が必要なのでssl/tls構成名を作成する
+set status=##class(Security.SSLConfigs).Create("webapi")
+
+set $namespace="USER"
+//==== F4：インデックス演習用 =====
+// インストールユーティリティクラスインポート
+do $System.OBJ.LoadDir("/opt/src/F4","ck",,1)
+do $System.OBJ.LoadDir("/opt/src/Nothing","ck",,1)
+// リレーションシップの定義為再度コンパイル
+do $SYSTEM.OBJ.CompileAll()
+// サンプルデータ作成
+do ##class(F4.Utils).CreateMasterData()
+// Person200件追加
+do ##class(F4.Utils).AddPerson(200)
+
+// ===== F1：演習用 =====
+do $System.OBJ.Import("/opt/src/F1/Person.cls","ck")
+do $System.OBJ.Import("/opt/src/F1/General.cls","ck")
+do $System.OBJ.Import("/opt/src/F1/Member.cls","ck")
+do $System.OBJ.Import("/opt/src/F1/Address.cls","ck")
+do $System.OBJ.Import("/opt/src/F1/Utils.cls","ck")
+
+// ===== F2：演習用 =====
+do $System.OBJ.Import("/opt/src/F2","ck")
+do ##class(F2.Utils).CreateAll()
+
+// ===== F3:演習用 ====
+do $System.OBJ.Import("/opt/src/F3/Address.cls","ck")
+do $System.OBJ.Import("/opt/src/F3/Person.cls","ck")
+do $System.OBJ.Import("/opt/src/F3/General.cls","ck")
+do $System.OBJ.Import("/opt/src/F3/Member.cls","ck")
+do $System.OBJ.Import("/opt/src/F3/Stock.cls","ck")
+do $System.OBJ.Import("/opt/src/F3/Book.cls","ck")
+do $System.OBJ.Import("/opt/src/F3/Utils.cls","ck")
+do ##class(F3.Utils).CreateAll()

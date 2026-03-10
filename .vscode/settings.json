@@ -1,0 +1,18 @@
+{
+    "objectscript.conn": {
+        "active": false,
+        "server": "test",
+        "ns": "USER"
+    },
+    "intersystems.servers": {
+        "test":{
+            "webServer": {
+                "host": "127.0.0.1",
+                "port": 52973,
+                "scheme": "http"
+            },
+            "username": "SuperUser"
+        }
+    },
+    "objectscript.compileFlags": "cukb"
+}

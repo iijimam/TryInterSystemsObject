@@ -6,7 +6,6 @@ services:
     ports: ["52972:1972","52973:52773"]
     container_name: irisobject
     volumes:
-      - ./data:/data
       - ./src:/src
     environment:
       - TZ=JST-9
